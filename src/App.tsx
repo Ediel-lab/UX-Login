@@ -1,35 +1,70 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [showPassword, setShowPassword] = useState(false);
+
+  const toggleShowPassword = () => {
+    setShowPassword((prev) => !prev);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="login-container" role="main" aria-labelledby="login-title">
+      <h1 id="login-title" className="login-title">Acesse sua conta</h1>
 
-export default App
+      <form className="login-form" noValidate>
+        {/* Usuário */}
+        <div className="form-group">
+          <label htmlFor="username" className="login-label">
+            Usuário
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            className="login-input"
+            placeholder="Digite seu usuário"
+            required
+            autoComplete="username"
+            autoFocus
+          />
+        </div>
+
+        {/* Senha com toggle de visibilidade */}
+        <div className="form-group">
+          <label htmlFor="password" className="login-label">
+            Senha
+          </label>
+          <div className="password-wrapper">
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              className="login-input"
+              placeholder="••••••••"
+              required
+              autoComplete="current-password"
+            />
+            <button
+              type="button"
+              className="show-password-btn"
+              onClick={toggleShowPassword}
+              aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            >
+              {showPassword ? "Ocultar" : "Mostrar"}
+            </button>
+          </div>
+        </div>
+
+        {/* Botão de envio */}
+        <button type="submit" className="login-button">
+          Entrar
+        </button>
+      </form>
+
+      <p className="login-footer">
+        Não tem conta? <a href="#" className="login-link">Cadastre-se</a>
+      </p>
+    </div>
+  );
+}
